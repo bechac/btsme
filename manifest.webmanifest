@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "BTS Métiers de l’eau · Campus La Salle",
+  "short_name": "BTS Eau",
+  "description": "Découvrir la formation, le programme et les métiers de l’eau.",
+  "lang": "fr-FR",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbfdfb",
+  "theme_color": "#073b56",
+  "icons": [{ "src": "app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
+
