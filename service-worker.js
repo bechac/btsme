@@ -1,5 +1,5 @@
-const CACHE='btsme-pwa-v2';
-const CORE=['./','./index.html','./manifest.webmanifest','./app-icon.svg','./assets/station-epuration.jpg','./assets/etudiants-laboratoire.jpg','./assets/atelier-procedes.jpg','./assets/analyse-eau.jpg'];
+const CACHE='btsme-pwa-v3';
+const CORE=['./','./index.html','./manifest.webmanifest','./app-icon.svg','./assets/station-epuration.jpg?v=20261216','./assets/etudiants-laboratoire.jpg','./assets/atelier-procedes.jpg?v=20261216','./assets/analyse-eau.jpg?v=20261216'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
@@ -17,23 +17,16 @@ self.addEventListener('fetch',event=>{
   const request=event.request;
   if(request.method!=='GET'||new URL(request.url).origin!==location.origin)return;
 
-  if(request.mode==='navigate'){
-    event.respondWith(
-      fetch(request)
-        .then(response=>{
-          if(response.ok)caches.open(CACHE).then(cache=>cache.put('./index.html',response.clone()));
-          return response;
-        })
-        .catch(()=>caches.match('./index.html'))
-    );
-    return;
-  }
-
   event.respondWith(
-    caches.match(request)
-      .then(cached=>cached||fetch(request).then(response=>{
+    fetch(request)
+      .then(response=>{
         if(response.ok)caches.open(CACHE).then(cache=>cache.put(request,response.clone()));
         return response;
+      })
+      .catch(()=>caches.match(request).then(cached=>{
+        if(cached)return cached;
+        if(request.mode==='navigate')return caches.match('./index.html');
+        throw new Error('Resource unavailable while offline');
       }))
   );
 });
